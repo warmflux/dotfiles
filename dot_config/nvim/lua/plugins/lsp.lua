@@ -35,4 +35,4 @@ vim.lsp.config('rust_analyzer', {
 	},
 })
 
-vim.lsp.enable({ 'clangd', 'gopls', 'lua_ls', 'rust_analyzer', 'bashls' })
+vim.lsp.enable({ 'clangd', 'gopls', 'lua_ls', 'rust_analyzer', 'bashls', 'pyright' })
