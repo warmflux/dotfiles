@@ -120,13 +120,20 @@
   },
 
   {
+    "context": "Editor && showing_completions && in_snippet",
+    "bindings": {
+      "tab": "editor::NextSnippetTabstop",
+      "shift-tab": "editor::PreviousSnippetTabstop",
+    }
+  },
+
+  {
     "context": "Editor && showing_completions",
     "use_key_equivalents": true,
     "bindings": {
       "ctrl-n": "editor::ContextMenuNext",
       "ctrl-p": "editor::ContextMenuPrevious",
       "ctrl-y": "editor::ConfirmCompletion",
-      "tab": "editor::ComposeCompletion",
     },
   },
 
