@@ -32,6 +32,9 @@
       "alt-j": "editor::MoveLineDown",
       "alt-k": "editor::MoveLineUp",
 
+      // autoindent
+      "tab": "editor::AutoIndent",
+
       // pane
       // "space w v": "pane::SplitVertical",
       // "space w h": "pane::SplitHorizontal",
@@ -60,7 +63,7 @@
       // "space q":"diagnostics::Deploy",
 
       // terminal
-      "space t": "terminal_panel::ToggleFocus",
+      "space t": "workspace::NewCenterTerminal",
 
       // ai panel
       "space o a": "agent::ToggleFocus",
@@ -83,13 +86,7 @@
       "tab": "editor::AutoIndent",
     },
   },
-  {
-    "context": "Editor && (vim_mode == normal || vim_mode == visual || vim_mode == visual_line) && !VimWaiting && !VimObject",
-    "bindings": {
-      // black hole register prefix: "-" == `"_   (PushRegister with explicit register arg)
-      "-": ["vim::PushRegister", { "register": "_" }],
-    },
-  },
+
   // rewrite project panel
   {
     "context": "ProjectPanel && not_editing",
@@ -134,7 +131,26 @@
       "ctrl-n": "editor::ContextMenuNext",
       "ctrl-p": "editor::ContextMenuPrevious",
       "ctrl-y": "editor::ConfirmCompletion",
+      "enter": "editor::Newline",
     },
+  },
+
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-\\ ctrl-n": "terminal::ToggleViMode",
+    },
+  },
+
+  {
+    "context": "Terminal && vi_mode",
+    "bindings": {
+      ":": "command_palette::Toggle",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+    }
   },
 
   {
