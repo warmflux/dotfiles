@@ -11,7 +11,7 @@
 --     search.lua          搜索（grepprg / <leader>g）
 --   lua/plugins/          插件，各自通过 vim.pack.add 安装并配置
 --     cmp.lua             代码补全（blink.cmp）
---     lsp.lua             LSP 客户端（mason + lspconfig）
+--     lsp.lua             LSP 客户端（lspm + lspconfig）
 --     treesitter.lua      语法高亮与折叠（nvim-treesitter）
 --     theme.lua           配色主题（catppuccin）
 --     oil.lua             文件管理器（oil.nvim）

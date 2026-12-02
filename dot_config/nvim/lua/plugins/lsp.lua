@@ -1,13 +1,9 @@
 ---------------
--- LSP：lspm 提供二进制，lspconfig 提供默认参数
+-- LSP：二进制由 lspm 管理，配置由 lspconfig 提供
 ---------------
 vim.pack.add({
 	'https://github.com/neovim/nvim-lspconfig',
-	'https://github.com/mason-org/mason.nvim',
 })
-
--- bashls / pyright 仍然由 mason 提供，所以这里保留
-require('mason').setup()
 
 -- capabilities 取自 blink.cmp；init.lua 保证 plugins/cmp 先于本模块加载
 local cmp = require('blink.cmp')
@@ -46,6 +42,8 @@ for lspm_name, nvim_name in pairs({
 	gopls = 'gopls',
 	['lua-language-server'] = 'lua_ls',
 	['rust-analyzer'] = 'rust_analyzer',
+	['bash-language-server'] = 'bashls',
+	pyright = 'pyright',
 }) do
 	local cfg = lspm_config(lspm_name)
 	if cfg then
